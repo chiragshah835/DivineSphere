@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        DivineSphere Camera Command Center
+    </title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #080f1d;
+
+            color: #f4f7fb;
+
+            min-height: 100vh;
+        }
+
+
+        .layout {
+
+            display: flex;
+
+            min-height: 100vh;
+        }
+
+
+        /* =====================================================
+           SIDEBAR
+        ===================================================== */
+
+        .sidebar {
+
+            width: 278px;
+
+            background: #101827;
+
+            border-right:
+                1px solid #26344d;
+
+            padding: 28px 18px;
+
+            flex-shrink: 0;
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+
+            padding: 0 8px 30px;
+        }
+
+
+        .logo-box {
+
+            width: 46px;
+            height: 46px;
+
+            border-radius: 9px;
+
+            background: #2563eb;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-weight: 800;
+
+            font-size: 17px;
+        }
+
+
+        .logo-title {
+
+            font-size: 18px;
+
+            font-weight: 800;
+        }
+
+
+        .logo-subtitle {
+
+            color: #6f82a3;
+
+            font-size: 9px;
+
+            letter-spacing: 2px;
+
+            margin-top: 4px;
+        }
+
+
+        .menu-title {
+
+            color: #64748b;
+
+            font-size: 10px;
+
+            letter-spacing: 2px;
+
+            font-weight: 700;
+
+            margin:
+                18px 10px 10px;
+        }
+
+
+        .menu-item {
+
+            padding: 13px 14px;
+
+            border-radius: 9px;
+
+            color: #aebbd0;
+
+            margin-bottom: 5px;
+
+            font-size: 14px;
+        }
+
+
+        .menu-item.active {
+
+            background: #17284a;
+
+            color: white;
+
+            border:
+                1px solid #21499b;
+        }
+
+
+        .system-box {
+
+            margin-top: 160px;
+
+            padding: 15px;
+
+            border:
+                1px solid #293852;
+
+            border-radius: 9px;
+        }
+
+
+        .online-dot {
+
+            display: inline-block;
+
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #22c55e;
+
+            margin-right: 7px;
+        }
+
+
+        .system-text {
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+
+        .system-sub {
+
+            color: #60728e;
+
+            font-size: 10px;
+
+            margin-top: 5px;
+
+            margin-left: 15px;
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .main {
+
+            flex: 1;
+
+            padding: 25px 34px;
+
+            overflow-x: hidden;
+        }
+
+
+        .header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 24px;
+        }
+
+
+        .eyebrow {
+
+            color: #4384ff;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+        }
+
+
+        h1 {
+
+            font-size: 21px;
+
+            margin-top: 5px;
+        }
+
+
+        .subtitle {
+
+            color: #71829c;
+
+            font-size: 12px;
+
+            margin-top: 6px;
+        }
+
+
+        .header-status {
+
+            display: flex;
+
+            gap: 22px;
+
+            color: #93a1b8;
+
+            font-size: 12px;
+        }
+
+
+        .header-status span {
+
+            color: white;
+
+            font-weight: 800;
+
+            margin-left: 5px;
+        }
+
+
+        /* =====================================================
+           CAMERA GRID
+        ===================================================== */
+
+        .camera-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 14px;
+        }
+
+
+        .camera-card {
+
+            background: #111b2d;
+
+            border:
+                1px solid #293852;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+        }
+
+
+        .camera-header {
+
+            padding: 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            border-bottom:
+                1px solid #293852;
+        }
+
+
+        .camera-number {
+
+            width: 34px;
+            height: 34px;
+
+            border-radius: 7px;
+
+            background: #172d55;
+
+            color: #3381ff;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-weight: 800;
+
+            font-size: 12px;
+        }
+
+
+        .camera-name {
+
+            font-weight: 800;
+
+            font-size: 14px;
+        }
+
+
+        .camera-type {
+
+            color: #7587a3;
+
+            font-size: 10px;
+
+            margin-top: 3px;
+        }
+
+
+        .status {
+
+            margin-left: auto;
+
+            font-size: 9px;
+
+            font-weight: 800;
+        }
+
+
+        .status.online {
+
+            color: #22c55e;
+        }
+
+
+        .status.offline {
+
+            color: #77849a;
+        }
+
+
+        .status.connecting {
+
+            color: #f59e0b;
+        }
+
+
+        .feed-container {
+
+            position: relative;
+
+            width: 100%;
+
+            aspect-ratio: 16 / 9;
+
+            background: #070d18;
+
+            overflow: hidden;
+        }
+
+
+        .camera-feed {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            background: #070d18;
+        }
+
+
+        .camera-info {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            border-top:
+                1px solid #293852;
+
+            border-bottom:
+                1px solid #293852;
+        }
+
+
+        .info-cell {
+
+            text-align: center;
+
+            padding: 11px 5px;
+
+            border-right:
+                1px solid #293852;
+        }
+
+
+        .info-cell:last-child {
+
+            border-right: none;
+        }
+
+
+        .info-label {
+
+            color: #60718c;
+
+            font-size: 8px;
+
+            letter-spacing: 1px;
+
+            font-weight: 700;
+        }
+
+
+        .info-value {
+
+            color: white;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            margin-top: 5px;
+        }
+
+
+        .controls {
+
+            padding: 12px 13px;
+        }
+
+
+        .input-row {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 85px;
+
+            gap: 7px;
+
+            margin-bottom: 7px;
+        }
+
+
+        input {
+
+            width: 100%;
+
+            padding: 10px;
+
+            border-radius: 6px;
+
+            border:
+                1px solid #2b3b56;
+
+            background: #0b1424;
+
+            color: white;
+
+            outline: none;
+
+            font-size: 11px;
+        }
+
+
+        input:focus {
+
+            border-color: #2563eb;
+        }
+
+
+        .button-row {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 7px;
+
+            margin-bottom: 7px;
+        }
+
+
+        button {
+
+            border: none;
+
+            padding: 10px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-size: 10px;
+
+            font-weight: 800;
+        }
+
+
+        .btn-test {
+
+            background: #1b283c;
+
+            color: white;
+
+            border:
+                1px solid #30415d;
+        }
+
+
+        .btn-connect {
+
+            background: #2563eb;
+
+            color: white;
+        }
+
+
+        .btn-disconnect {
+
+            width: 100%;
+
+            background: #ef2929;
+
+            color: white;
+        }
+
+
+        button:disabled {
+
+            opacity: 0.5;
+
+            cursor: not-allowed;
+        }
+
+
+        /* =====================================================
+           ANALYTICS
+        ===================================================== */
+
+        .analytics-title {
+
+            margin-top: 28px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .analytics-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 12px;
+        }
+
+
+        .stat-card {
+
+            background: #111b2d;
+
+            border:
+                1px solid #293852;
+
+            border-radius: 9px;
+
+            padding: 18px;
+        }
+
+
+        .stat-label {
+
+            color: #71829d;
+
+            font-size: 9px;
+
+            letter-spacing: 1px;
+
+            font-weight: 800;
+        }
+
+
+        .stat-value {
+
+            font-size: 26px;
+
+            font-weight: 800;
+
+            margin-top: 8px;
+        }
+
+
+        .stat-small {
+
+            color: #71829d;
+
+            font-size: 10px;
+
+            margin-top: 4px;
+        }
+
+
+        /* =====================================================
+           TOAST
+        ===================================================== */
+
+        #toast-container {
+
+            position: fixed;
+
+            right: 20px;
+
+            bottom: 20px;
+
+            width: 320px;
+
+            z-index: 9999;
+        }
+
+
+        .toast {
+
+            background: #152033;
+
+            border:
+                1px solid #31415b;
+
+            border-radius: 8px;
+
+            padding: 14px;
+
+            margin-top: 8px;
+
+            box-shadow:
+                0 12px 35px
+                rgba(0,0,0,0.35);
+
+            font-size: 12px;
+        }
+
+
+        .toast.success {
+
+            border-left:
+                4px solid #22c55e;
+        }
+
+
+        .toast.error {
+
+            border-left:
+                4px solid #ef4444;
+        }
+
+
+        .toast.info {
+
+            border-left:
+                4px solid #3b82f6;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (
+            max-width: 1200px
+        ) {
+
+            .camera-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+            .analytics-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+            }
+        }
+
+
+        @media (
+            max-width: 850px
+        ) {
+
+            .sidebar {
+
+                display: none;
+            }
+
+            .main {
+
+                padding: 18px;
+            }
+
+            .camera-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+            .analytics-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="layout">
+
+
+    <!-- ====================================================
+         SIDEBAR
+    ===================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-box">
+                DS
+            </div>
+
+            <div>
+
+                <div class="logo-title">
+                    DivineSphere
+                </div>
+
+                <div class="logo-subtitle">
+                    AI PILGRIMAGE SYSTEM
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            COMMAND CENTER
+        </div>
+
+
+        <div class="menu-item active">
+            ◇ &nbsp; Dashboard
+        </div>
+
+
+        <div class="menu-item">
+            ◉ &nbsp; Live Cameras
+        </div>
+
+
+        <div class="menu-item">
+            ◈ &nbsp; AI Analytics
+        </div>
+
+
+        <div class="menu-item">
+            △ &nbsp; Safety Alerts
+        </div>
+
+
+        <div class="menu-title">
+            MONITORING
+        </div>
+
+
+        <div class="menu-item">
+            ♟ &nbsp; Crowd Monitoring
+        </div>
+
+
+        <div class="menu-item">
+            ◷ &nbsp; Waiting Time
+        </div>
+
+
+        <div class="menu-item">
+            ⚙ &nbsp; System Status
+        </div>
+
+
+        <div class="system-box">
+
+            <div class="system-text">
+
+                <span class="online-dot"></span>
+
+                System Online
+
+            </div>
+
+            <div class="system-sub">
+                AI monitoring active
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ====================================================
+         MAIN
+    ===================================================== -->
+
+    <main class="main">
+
+
+        <div class="header">
+
+            <div>
+
+                <div class="eyebrow">
+                    LIVE MONITORING
+                </div>
+
+                <h1>
+                    Camera Command Center
+                </h1>
+
+                <div class="subtitle">
+                    Monitor connected mobile cameras in real time.
+                </div>
+
+            </div>
+
+
+            <div class="header-status">
+
+                <div>
+                    🟢
+                    <span id="online-count">
+                        0
+                    </span>
+                    Online
+                </div>
+
+                <div>
+                    ⚫
+                    <span id="offline-count">
+                        3
+                    </span>
+                    Offline
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             CAMERA GRID
+        ================================================== -->
+
+        <div class="camera-grid">
+
+
+            <!-- =============================================
+                 CAMERA 01
+            ============================================== -->
+
+            <div class="camera-card">
+
+
+                <div class="camera-header">
+
+                    <div class="camera-number">
+                        01
+                    </div>
+
+
+                    <div>
+
+                        <div class="camera-name">
+                            Entry Camera
+                        </div>
+
+                        <div class="camera-type">
+                            AI IN Detection
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="camera_01-status"
+                        class="status offline"
+                    >
+                        ● OFFLINE
+                    </div>
+
+                </div>
+
+
+                <div class="feed-container">
+
+                    <img
+                        id="camera_01-feed"
+                        class="camera-feed"
+                        src="/video_feed/camera_01"
+                        alt="Camera 01"
+                    >
+
+                </div>
+
+
+                <div class="camera-info">
+
+                    <div class="info-cell">
+
+                        <div class="info-label">
+                            DIRECTION
+                        </div>
+
+                        <div class="info-value">
+                            ENTRY
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-cell">
+
+                        <div class="info-label">
+                            DETECTION
+                        </div>
+
+                        <div class="info-value">
+                            PERSON
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-cell">
+
+                        <div class="info-label">
+                            TRACKER
+                        </div>
+
+                        <div class="info-value">
+                            BYTE
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="controls">
+
+                    <div class="input-row">
+
+                        <input
+                            id="camera_01-ip"
+                            type="text"
+                            placeholder="192.168.1.xxx"
+                            value="192.168.1.32"
+                        >
+
+                        <input
+                            id="camera_01-port"
+                            type="number"
+                            value="8080"
+                        >
+
+                    </div>
+
+
+                    <div class="button-row">
+
+                        <button
+                            class="btn-test"
+                            onclick="
+                                testCamera('camera_01')
+                            "
+                        >
+                            TEST
+                        </button>
+
+
+                        <button
+                            class="btn-connect"
+                            onclick="
+                                connectCamera('camera_01')
+                            "
+                        >
+                            CONNECT
+                        </button>
+
+                    </div>
+
+
+                    <button
+                        class="btn-disconnect"
+                        onclick="
+                            disconnectCamera('camera_01')
+                        "
+                    >
+                        DISCONNECT
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =============================================
+                 CAMERA 02
+            ============================================== -->
+
+            <div class="camera-card">
+
+
+                <div class="camera-header">
+
+                    <div class="camera-number">
+                        02
+                    </div>
+
+
+                    <div>
+
+                        <div class="camera-name">
+                            Exit Camera
+                        </div>
+
+                        <div class="camera-type">
+                            AI OUT Detection
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="camera_02-status"
+                        class="status offline"
+                    >
+                        ● OFFLINE
+                    </div>
+
+                </div>
+
+
+                <div class="feed-container">
+
+                    <img
+                        id="camera_02-feed"
+                        class="camera-feed"
+                        src="/video_feed/camera_02"
+                        alt="Camera 02"
+                    >
+
+                </div>
+
+
+                <div class="camera-info">
+
+                    <div class="info-cell">
+
+                        <div class="info-label">
+                            DIRECTION
+                        </div>
+
+                        <div class="info-value">
+                            EXIT
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-cell">
+
+                        <div class="info-label">
+                            DETECTION
+                        </div>
+
+                        <div class="info-value">
+                            PERSON
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-cell">
+
+                        <div class="info-label">
+                            TRACKER
+                        </div>
+
+                        <div class="info-value">
+                            BYTE
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="controls">
+
+                    <div class="input-row">
+
+                        <input
+                            id="camera_02-ip"
+                            type="text"
+                            placeholder="192.168.1.xxx"
+                        >
+
+                        <input
+                            id="camera_02-port"
+                            type="number"
+                            value="8080"
+                        >
+
+                    </div>
+
+
+                    <div class="button-row">
+
+                        <button
+                            class="btn-test"
+                            onclick="
+                                testCamera('camera_02')
+                            "
+                        >
+                            TEST
+                        </button>
+
+
+                        <button
+                            class="btn-connect"
+                            onclick="
+                                connectCamera('camera_02')
+                            "
+                        >
+                            CONNECT
+                        </button>
+
+                    </div>
+
+
+                    <button
+                        class="btn-disconnect"
+                        onclick="
+                            disconnectCamera('camera_02')
+                        "
+                    >
+                        DISCONNECT
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- =============================================
+                 CAMERA 03
+            ============================================== -->
+
+            <div class="camera-card">
+
+
+                <div class="camera-header">
+
+                    <div class="camera-number">
+                        03
+                    </div>
+
+
+                    <div>
+
+                        <div class="camera-name">
+                            Safety Camera
+                        </div>
+
+                        <div class="camera-type">
+                            AI Safety Monitoring
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="camera_03-status"
+                        class="status offline"
+                    >
+                        ● OFFLINE
+                    </div>
+
+                </div>
+
+
+                <div class="feed-container">
+
+                    <img
+                        id="camera_03-feed"
+                        class="camera-feed"
+                        src="/video_feed/camera_03"
+                        alt="Camera 03"
+                    >
+
+                </div>
+
+
+                <div class="camera-info">
+
+                    <div class="info-cell">
+
+                        <div class="info-label">
+                            MONITORING
+                        </div>
+
+                        <div class="info-value">
+                            SAFETY
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-cell">
+
+                        <div class="info-label">
+                            DETECTION
+                        </div>
+
+                        <div class="info-value">
+                            AI VISION
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-cell">
+
+                        <div class="info-label">
+                            ALERTS
+                        </div>
+
+                        <div class="info-value">
+                            ACTIVE
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="controls">
+
+                    <div class="input-row">
+
+                        <input
+                            id="camera_03-ip"
+                            type="text"
+                            placeholder="192.168.1.xxx"
+                        >
+
+                        <input
+                            id="camera_03-port"
+                            type="number"
+                            value="8080"
+                        >
+
+                    </div>
+
+
+                    <div class="button-row">
+
+                        <button
+                            class="btn-test"
+                            onclick="
+                                testCamera('camera_03')
+                            "
+                        >
+                            TEST
+                        </button>
+
+
+                        <button
+                            class="btn-connect"
+                            onclick="
+                                connectCamera('camera_03')
+                            "
+                        >
+                            CONNECT
+                        </button>
+
+                    </div>
+
+
+                    <button
+                        class="btn-disconnect"
+                        onclick="
+                            disconnectCamera('camera_03')
+                        "
+                    >
+                        DISCONNECT
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             ANALYTICS
+        ================================================== -->
+
+        <div class="analytics-title">
+
+            <div class="eyebrow">
+                AI ANALYTICS
+            </div>
+
+            <h2>
+                Crowd Intelligence
+            </h2>
+
+        </div>
+
+
+        <div class="analytics-grid">
+
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    CURRENT CROWD
+                </div>
+
+                <div
+                    id="current-people"
+                    class="stat-value"
+                >
+                    0
+                </div>
+
+                <div
+                    id="queue-status"
+                    class="stat-small"
+                >
+                    LOW
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    PEOPLE IN
+                </div>
+
+                <div
+                    id="total-in"
+                    class="stat-value"
+                >
+                    0
+                </div>
+
+                <div class="stat-small">
+                    Entry count
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    PEOPLE OUT
+                </div>
+
+                <div
+                    id="total-out"
+                    class="stat-value"
+                >
+                    0
+                </div>
+
+                <div class="stat-small">
+                    Exit count
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-label">
+                    EST. WAITING TIME
+                </div>
+
+                <div
+                    id="waiting-time"
+                    class="stat-value"
+                >
+                    0 min
+                </div>
+
+                <div class="stat-small">
+                    AI estimation
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- ========================================================
+     TOAST
+========================================================= -->
+
+<div id="toast-container"></div>
+
+
+<script>
+
+
+// ============================================================
+// TOAST
+// ============================================================
+
+function showToast(
+    message,
+    type = "info"
+) {
+
+    const container =
+        document.getElementById(
+            "toast-container"
+        );
+
+
+    const toast =
+        document.createElement(
+            "div"
+        );
+
+
+    toast.className =
+        `toast ${type}`;
+
+
+    toast.innerText =
+        message;
+
+
+    container.appendChild(
+        toast
+    );
+
+
+    setTimeout(
+        () => {
+
+            toast.remove();
+
+        },
+        3500
+    );
+}
+
+
+// ============================================================
+// REFRESH VIDEO
+// ============================================================
+
+function refreshCameraFeed(
+    cameraId
+) {
+
+    const feed =
+        document.getElementById(
+            `${cameraId}-feed`
+        );
+
+
+    if (!feed) {
+
+        console.error(
+            "Video element missing:",
+            `${cameraId}-feed`
+        );
+
+        return;
+    }
+
+
+    /*
+        Cache-buster is important.
+
+        It forces Chrome to create a
+        fresh MJPEG connection.
+    */
+
+    feed.src =
+        `/video_feed/${cameraId}?t=${Date.now()}`;
+
+
+    console.log(
+        "Video feed:",
+        feed.src
+    );
+}
+
+
+// ============================================================
+// TEST CAMERA
+// ============================================================
+
+async function testCamera(
+    cameraId
+) {
+
+    const ip =
+        document.getElementById(
+            `${cameraId}-ip`
+        ).value.trim();
+
+
+    const port =
+        document.getElementById(
+            `${cameraId}-port`
+        ).value;
+
+
+    if (!ip) {
+
+        showToast(
+            "Please enter mobile camera IP.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    showToast(
+        `Testing ${cameraId}...`,
+        "info"
+    );
+
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/camera/${cameraId}/test`,
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                        "application/json"
+                    },
+
+                    body:
+                    JSON.stringify({
+
+                        ip: ip,
+
+                        port:
+                        Number(port)
+                    })
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        console.log(
+            "TEST RESULT:",
+            result
+        );
+
+
+        if (result.success) {
+
+            showToast(
+                "Camera test successful. Video frame received.",
+                "success"
+            );
+
+        } else {
+
+            showToast(
+                result.message ||
+                "Camera test failed.",
+                "error"
+            );
+        }
+
+
+    } catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        showToast(
+            "Backend connection error.",
+            "error"
+        );
+    }
+}
+
+
+// ============================================================
+// CONNECT CAMERA
+// ============================================================
+
+async function connectCamera(
+    cameraId
+) {
+
+    const ip =
+        document.getElementById(
+            `${cameraId}-ip`
+        ).value.trim();
+
+
+    const port =
+        document.getElementById(
+            `${cameraId}-port`
+        ).value;
+
+
+    if (!ip) {
+
+        showToast(
+            "Please enter mobile camera IP.",
+            "error"
+        );
+
+        return;
+    }
+
+
+    showToast(
+        `Connecting ${cameraId}...`,
+        "info"
+    );
+
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/camera/${cameraId}/connect`,
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                        "application/json"
+                    },
+
+                    body:
+                    JSON.stringify({
+
+                        ip: ip,
+
+                        port:
+                        Number(port)
+                    })
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        console.log(
+            "CONNECT RESULT:",
+            result
+        );
+
+
+        if (!result.success) {
+
+            showToast(
+                result.message ||
+                "Camera connection failed.",
+                "error"
+            );
+
+            return;
+        }
+
+
+        // ================================================
+        // IMPORTANT:
+        // Reload actual dashboard video stream.
+        // ================================================
+
+        refreshCameraFeed(
+            cameraId
+        );
+
+
+        showToast(
+            `${cameraId} connected successfully.`,
+            "success"
+        );
+
+
+        updateCameraStatus(
+            cameraId,
+            "ONLINE"
+        );
+
+
+        // Update API status immediately.
+
+        setTimeout(
+            loadStatus,
+            500
+        );
+
+
+    } catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        showToast(
+            "Connection request failed.",
+            "error"
+        );
+    }
+}
+
+
+// ============================================================
+// DISCONNECT CAMERA
+// ============================================================
+
+async function disconnectCamera(
+    cameraId
+) {
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/camera/${cameraId}/disconnect`,
+                {
+                    method: "POST"
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        console.log(
+            "DISCONNECT:",
+            result
+        );
+
+
+        refreshCameraFeed(
+            cameraId
+        );
+
+
+        updateCameraStatus(
+            cameraId,
+            "OFFLINE"
+        );
+
+
+        showToast(
+            `${cameraId} disconnected.`,
+            "info"
+        );
+
+
+        loadStatus();
+
+
+    } catch (error) {
+
+        console.error(
+            error
+        );
+
+
+        showToast(
+            "Disconnect failed.",
+            "error"
+        );
+    }
+}
+
+
+// ============================================================
+// UPDATE CAMERA STATUS UI
+// ============================================================
+
+function updateCameraStatus(
+    cameraId,
+    status
+) {
+
+    const element =
+        document.getElementById(
+            `${cameraId}-status`
+        );
+
+
+    if (!element) {
+
+        return;
+    }
+
+
+    const normalized =
+        String(
+            status
+        ).toUpperCase();
+
+
+    element.className =
+        "status";
+
+
+    if (
+        normalized ===
+        "ONLINE"
+    ) {
+
+        element.classList.add(
+            "online"
+        );
+
+        element.innerText =
+            "● ONLINE";
+
+    }
+
+    else if (
+        normalized ===
+        "CONNECTING" ||
+        normalized ===
+        "RECONNECTING"
+    ) {
+
+        element.classList.add(
+            "connecting"
+        );
+
+        element.innerText =
+            "● CONNECTING";
+
+    }
+
+    else {
+
+        element.classList.add(
+            "offline"
+        );
+
+        element.innerText =
+            "● OFFLINE";
+    }
+}
+
+
+// ============================================================
+// LOAD STATUS
+// ============================================================
+
+async function loadStatus() {
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/status?t=${Date.now()}`
+            );
+
+
+        const data =
+            await response.json();
+
+
+        // ================================================
+        // ANALYTICS
+        // ================================================
+
+        document.getElementById(
+            "total-in"
+        ).innerText =
+            data.total_in ?? 0;
+
+
+        document.getElementById(
+            "total-out"
+        ).innerText =
+            data.total_out ?? 0;
+
+
+        document.getElementById(
+            "current-people"
+        ).innerText =
+            data.current_people ?? 0;
+
+
+        document.getElementById(
+            "waiting-time"
+        ).innerText =
+            `${data.waiting_time ?? 0} min`;
+
+
+        document.getElementById(
+            "queue-status"
+        ).innerText =
+            data.queue_status ?? "LOW";
+
+
+        // ================================================
+        // CAMERAS
+        // ================================================
+
+        const cameras =
+            data.cameras || {};
+
+
+        let online =
+            0;
+
+
+        let offline =
+            0;
+
+
+        for (
+            const cameraId
+            of [
+                "camera_01",
+                "camera_02",
+                "camera_03"
+            ]
+        ) {
+
+            const camera =
+                cameras[
+                    cameraId
+                ];
+
+
+            if (!camera) {
+
+                offline++;
+
+                continue;
+            }
+
+
+            const status =
+                String(
+                    camera.status ||
+                    "OFFLINE"
+                ).toUpperCase();
+
+
+            updateCameraStatus(
+                cameraId,
+                status
+            );
+
+
+            if (
+                status ===
+                "ONLINE"
+            ) {
+
+                online++;
+
+            } else {
+
+                offline++;
+            }
+        }
+
+
+        document.getElementById(
+            "online-count"
+        ).innerText =
+            online;
+
+
+        document.getElementById(
+            "offline-count"
+        ).innerText =
+            offline;
+
+
+    } catch (error) {
+
+        console.error(
+            "Status error:",
+            error
+        );
+    }
+}
+
+
+// ============================================================
+// AUTO STATUS REFRESH
+// ============================================================
+
+setInterval(
+    loadStatus,
+    1500
+);
+
+
+// ============================================================
+// INITIAL LOAD
+// ============================================================
+
+loadStatus();
+
+
+</script>
+
+
+</body>
+
+</html>
